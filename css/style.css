@@ -1,4 +1,14 @@
-/* ===== 1. Variables (design tokens) ===== */
+/* =========================================================
+   Juntic POS · Landing page
+   Mobile-first · variables CSS · nombres tipo BEM
+   Índice:
+   1. Variables   2. Reset   3. Utilidades   4. Botón
+   5. Header      6. Hero    7. Secciones   8. Servicios
+   9. Para quién 10. Pasos  11. Reseñas    12. Soporte
+  13. FAQ        14. Cierre 15. Footer     16. Preferencias
+   ========================================================= */
+
+/* ===== 1. Variables ===== */
 :root {
   /* Marca */
   --navy-900: #071a3b;
@@ -18,16 +28,30 @@
   --font-title: "Sora", system-ui, sans-serif;
   --font-body: "Figtree", system-ui, sans-serif;
 
-  /* Espaciado (escala) */
+  /* Espaciado */
   --space-2: 0.5rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
+  --space-16: 4rem;
 
   /* Otros */
   --radius: 0.75rem;
   --container: 65rem;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #081832;
+    --surface: #0e2347;
+    --ink: #eef3fc;
+    --muted: #9fb1d1;
+    --line: #1f3a6b;
+    color-scheme: dark;
+  }
 }
 
 /* ===== 2. Reset mínimo ===== */
@@ -60,6 +84,10 @@ h3 {
   line-height: 1.15;
 }
 
+p {
+  margin: 0;
+}
+
 a {
   color: inherit;
 }
@@ -74,44 +102,78 @@ a {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
 }
+
 /* ===== 4. Botón ===== */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
   border-radius: 99px;
   background: var(--amber-500);
   color: var(--amber-ink);
   font-weight: 600;
   text-decoration: none;
   transition: filter 0.2s;
-  border: 2px solid transparent;
 }
 
 .btn:hover {
   filter: brightness(1.08);
 }
 
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
 /* ===== 5. Header ===== */
 .site-header {
+  position: relative;
   background: var(--navy-700);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
+  gap: var(--space-4);
   padding-block: var(--space-4);
 }
 
-/* En celular el menú se oculta; solo se ven logo y botón */
+.site-header__logo {
+  margin-right: auto;
+}
+
+.site-header__toggle {
+  padding: 0.4rem 0.7rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
+  background: none;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* En celular el menú es un panel desplegable */
 .site-nav {
   display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: var(--space-4) var(--space-6);
+  background: var(--navy-900);
+}
+
+.site-nav.is-open {
+  display: block;
 }
 
 .site-nav__list {
   display: flex;
-  gap: var(--space-6);
+  flex-direction: column;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -127,19 +189,7 @@ a {
   color: #fff;
 }
 
-/* Desde tablet hacia arriba, el menú aparece */
-@media (min-width: 48rem) {
-  .site-nav {
-    display: block;
-  }
-}
 /* ===== 6. Hero ===== */
-.btn--ghost {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
-}
-
 .hero {
   padding-top: var(--space-12);
   background:
@@ -181,8 +231,266 @@ a {
   color: var(--on-dark-muted);
 }
 
+/* ===== 7. Secciones (estructura común) ===== */
+.section {
+  padding-block: var(--space-12);
+}
+
+.section--alt {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.section__title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.6rem, 3vw + 0.8rem, 2.3rem);
+  font-weight: 700;
+}
+
+.section__lead {
+  max-width: 58ch;
+  margin-bottom: var(--space-8);
+  color: var(--muted);
+}
+
+/* ===== 8. Servicios ===== */
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--amber-500);
+}
+
+.service__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.service__text {
+  color: var(--muted);
+}
+
+/* ===== 9. Para quién ===== */
+.audience__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audience__item {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.audience__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.audience__name {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.audience__text {
+  color: var(--muted);
+}
+
+/* ===== 10. Pasos ===== */
+.steps__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  padding-top: var(--space-4);
+  border-top: 4px solid var(--amber-500);
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  color: var(--amber-500);
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.step__title {
+  margin-block: 0.25rem 0.4rem;
+  font-size: 1.15rem;
+}
+
+.step__text {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ===== 11. Reseñas (espacio reservado) ===== */
+.placeholder {
+  padding: var(--space-12) var(--space-4);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== 12. Soporte ===== */
+.support {
+  padding-block: var(--space-12);
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.support__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.support__title {
+  font-size: clamp(2rem, 5vw + 0.5rem, 3.1rem);
+}
+
+.support__text {
+  max-width: 44ch;
+  color: var(--on-dark-muted);
+}
+
+/* ===== 13. Preguntas frecuentes ===== */
+.faq__item {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq__answer {
+  max-width: 62ch;
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+/* ===== 14. Cierre ===== */
+.final {
+  text-align: center;
+}
+
+.final .section__title {
+  max-width: 20ch;
+  margin-inline: auto;
+}
+
+.final .section__lead {
+  margin-inline: auto;
+}
+
+/* ===== 15. Footer ===== */
+.site-footer {
+  padding-block: var(--space-8);
+  background: var(--navy-700);
+  color: var(--on-dark-muted);
+  font-size: 0.93rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+/* ===== Tablet · desde 40rem (640 px) ===== */
+@media (min-width: 40rem) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Escritorio · desde 48rem (768 px) ===== */
 @media (min-width: 48rem) {
+  .section,
+  .support {
+    padding-block: 4.5rem;
+  }
+
   .hero {
     padding-top: 5rem;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  .audience__item {
+    grid-template-columns: 14rem 1fr;
+    gap: var(--space-6);
+  }
+
+  .support__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ===== Pantallas grandes · desde 64rem (1024 px) ===== */
+@media (min-width: 64rem) {
+  .services__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem var(--space-6);
+  }
+}
+
+/* ===== 16. Preferencias del usuario ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
   }
 }

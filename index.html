@@ -1,66 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juntic POS | Soluciones integrales para el comercio minorista</title>
-    <meta name="description" content="Registra ventas, controla tu inventario y emite factura electrónica desde una sola plataforma.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juntic POS | Soluciones integrales para el comercio minorista</title>
+  <meta name="description" content="Registra ventas, controla tu inventario y emite factura electrónica desde una sola plataforma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    
-   <header class="site-header">
-     <div class="container site-header__inner">
-        <a class="site-header__logo" href="#inicio" aria-label="Juntic, ir al inicio">
-          <img src="img/logo.svg" alt="Juntic" width="140" height="36">
-        </a>
 
-        <nav class="site-nav" aria-label="Principal">
-          <ul class="site-nav__list">
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#como-funciona">Cómo funciona</a></li>
-            <li><a href="#preguntas">Preguntas</a></li>
-          </ul>
-        </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#inicio" aria-label="Juntic, ir al inicio">
+        <img src="img/logo.svg" alt="Juntic" width="140" height="36">
+      </a>
 
+      <nav class="site-nav" id="menu-principal" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn" href="#contacto">Empieza ahora</a>
+
+      <button class="site-header__toggle" type="button"
+              aria-expanded="false" aria-controls="menu-principal"
+              aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container">
+        <h1 class="hero__title">Gestiona tu negocio de forma fácil, rápida e inteligente.</h1>
+
+        <p class="hero__text">
+          En el comercio minorista cada producto y cada venta cuentan. Integramos
+          herramientas para organizar y gestionar la operación de tu negocio en una
+          sola plataforma, fácil e intuitiva.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn" href="#contacto">Empieza ahora</a>
+          <a class="btn btn--ghost" href="#servicios">Ver qué ofrece</a>
+        </div>
+
+        <div class="hero__media" role="img" aria-label="Espacio para una captura del sistema">
+          Aquí va una captura del sistema
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios">
+      <div class="container">
+        <h2 class="section__title">Todo tu negocio en un solo lugar</h2>
+        <p class="section__lead">Juntic POS reúne en una sola plataforma lo que necesitas para vender y mantener tu operación bajo control.</p>
+
+        <ul class="services__grid">
+          <li class="service">
+            <h3 class="service__title">Registra tus ventas</h3>
+            <p class="service__text">Selecciona tus productos, registra las cantidades, revisa el detalle de cada compra y gestiona el pago.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Controla tu inventario</h3>
+            <p class="service__text">Controla la existencia de tus productos, organiza tus referencias, presentaciones, colores y tallas, y diferencia las categorías.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Movimientos de inventario</h3>
+            <p class="service__text">Consulta las cantidades disponibles, las entradas, las salidas y los movimientos desde la plataforma.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Factura electrónica</h3>
+            <p class="service__text">Cada venta tiene su registro: genera factura electrónica y documentos de venta en la plataforma.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Reportes</h3>
+            <p class="service__text">Conoce cómo se mueve tu negocio: consulta tus ventas, revisa los reportes y haz seguimiento a tus resultados.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Tus clientes</h3>
+            <p class="service__text">Administra la información de tus clientes y consulta sus fichas desde el sistema.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Acceso desde la nube</h3>
+            <p class="service__text">Consulta la plataforma desde otro dispositivo, según las condiciones y permisos habilitados.</p>
+          </li>
+          <li class="service">
+            <h3 class="service__title">Datos seguros</h3>
+            <p class="service__text">Manejamos la seguridad de los datos de tu negocio y de tus clientes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt audience" id="para-quien">
+      <div class="container">
+        <h2 class="section__title">Para quién es Juntic</h2>
+        <p class="section__lead">Para comercios minoristas que quieren orden sin complicarse.</p>
+
+        <ul class="audience__list">
+          <li class="audience__item">
+            <strong class="audience__name">Tiendas con muchas referencias</strong>
+            <span class="audience__text">Maneja presentaciones, colores y tallas sin enredos.</span>
+          </li>
+          <li class="audience__item">
+            <strong class="audience__name">Negocios que están empezando</strong>
+            <span class="audience__text">Empieza ordenado desde el primer día, con cada venta registrada.</span>
+          </li>
+          <li class="audience__item">
+            <strong class="audience__name">Comercios con varias ventas al día</strong>
+            <span class="audience__text">Cobra rápido y revisa el detalle de cada compra.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section steps" id="como-funciona">
+      <div class="container">
+        <h2 class="section__title">Registrar una venta es así de práctico</h2>
+        <p class="section__lead">Tres pasos, sin complicaciones.</p>
+
+        <ol class="steps__list">
+          <li class="step">
+            <h3 class="step__title">Selecciona</h3>
+            <p class="step__text">Elige los productos de la venta.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Registra</h3>
+            <p class="step__text">Indica las cantidades y revisa el detalle de la compra.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Cobra</h3>
+            <p class="step__text">Gestiona el pago y deja la operación registrada.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt reviews">
+      <div class="container">
+        <h2 class="section__title">Lo que dicen quienes ya lo usan</h2>
+        <p class="section__lead">Aquí irán las reseñas de clientes reales.</p>
+        <div class="placeholder">Reseñas próximamente</div>
+      </div>
+    </section>
+
+    <section class="support">
+      <div class="container support__inner">
+        <h2 class="support__title">Servicio técnico</h2>
+        <p class="support__text">Atención y soporte para tu negocio. Aquí irá la información de horarios y canales de atención.</p>
+        <a class="btn" href="#contacto">Hablar con soporte</a>
+      </div>
+    </section>
+
+    <section class="section faq" id="preguntas">
+      <div class="container">
+        <h2 class="section__title">Preguntas frecuentes</h2>
+        <p class="section__lead">Lo que más preguntan antes de empezar.</p>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">¿Puedo usar Juntic desde otro dispositivo?</summary>
+            <p class="faq__answer">Sí. El acceso es desde la nube: puedes consultar la plataforma desde otro dispositivo, de acuerdo con las condiciones y permisos habilitados.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">¿Cuánto cuesta?</summary>
+            <p class="faq__answer">Escribe aquí tus planes y precios, o indica si hay prueba gratis.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">¿Incluye factura electrónica?</summary>
+            <p class="faq__answer">Sí, puedes generar factura electrónica y documentos de venta desde la plataforma.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">¿Cómo funciona el soporte?</summary>
+            <p class="faq__answer">Indica aquí los canales: WhatsApp, correo o chat.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt final" id="contacto">
+      <div class="container">
+        <h2 class="section__title">Organiza tu empresa desde una sola plataforma</h2>
+        <p class="section__lead">Organiza tu punto de venta con Juntic POS.</p>
         <a class="btn" href="#contacto">Empieza ahora</a>
       </div>
-   </header>
+    </section>
 
-   <main>
-      <section class="hero"   id="inicio">
-          <div class="container">
-            <h1 class="hero__title">Gestiona tu negocio de forma fácil, rápida e inteligente.</h1>
+  </main>
 
-            <p class="hero__text">
-               En el comercio minorista cada producto y cada venta cuentan. Integramos
-               herramientas para organizar y gestionar la operación de tu negocio en una
-               sola plataforma, fácil e intuitiva.
-            </p>
-
-            <div class="hero__actions">
-               <a class="btn" href="#contacto">Empieza ahora</a>
-               <a class="btn btn--ghost" href="#servicios">Ver qué ofrece</a>
-            </div>
-
-            <div class="hero__media" role="img" aria-label="Espacio para una captura del sistema">
-                Aquí va una captura del sistema
-            </div>
-          </div>
-        </section>
-
-      <section class="servicies" id="servicios"></section>
-   </main>
-
-
-   <footer class="site-footer"></footer>
-
-
-
-
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© 2026 Juntic</span>
+      <span><a href="#">Política de privacidad</a> · <a href="#">Términos y condiciones</a></span>
+    </div>
+  </footer>
 
 </body>
 </html>
